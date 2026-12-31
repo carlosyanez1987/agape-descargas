@@ -1,0 +1,39 @@
+name: Prueba de voz (DEMO)
+on:
+  push:
+    branches: [prueba-voz]
+permissions:
+  contents: write
+jobs:
+  voz:
+    # El resultado que sube este trabajo no vuelve a lanzarlo: los push con GITHUB_TOKEN no disparan flujos.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Programas
+        run: |
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy==1.26.0 resampy==0.4.3 librosa==0.10.0 s3tokenizer transformers==4.46.3 diffusers==0.29.0 omegaconf==2.3.0 resemble-perth==1.0.1 silero-vad==5.1.2 conformer==0.3.2 safetensors "setuptools<80" soundfile
+      - name: Modelo
+        run: |
+          GIT_LFS_SKIP_SMUDGE=1 git clone -q https://huggingface.co/spaces/ResembleAI/Chatterbox-Multilingual-TTS-es-mx-latam codigo
+          git -C codigo checkout -q 0d2648c4c1637eccfa8d45c7e192a0ad8d5b1fca
+          mkdir modelo; g(){ curl -sfL --retry 3 -o "modelo/$2" "https://huggingface.co/$1/resolve/main/$2"; }
+          g ResembleAI/Chatterbox-Multilingual-es-mx-latam t3_es_mx_latam.safetensors
+          g ResembleAI/Chatterbox-Multilingual-es-mx-latam s3gen_v3.pt
+          for f in ve.pt grapheme_mtl_merged_expanded_v1.json conds.pt Cangjie5_TC.json; do g ResembleAI/chatterbox $f; done
+          echo "c66c4517f11c2b35a56e28615c0689deb864cbc411e329552223bbd0a6a063f8  modelo/t3_es_mx_latam.safetensors" | sha256sum -c
+      - name: Generar
+        run: |
+          set -o pipefail
+          (nproc; free -g; python generar.py - lectura.json demo-github.wav) 2>&1 | tee resultado.txt
+      - name: Guardar resultado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f resultado.txt demo-github.wav || git add resultado.txt
+          git commit -qm "Resultado de la prueba de voz (DEMO)" && git push -q
