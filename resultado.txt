@@ -1,0 +1,38 @@
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1           8           0           6          14
+Swap:              2           0           2
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+cargado en cpu 8 s
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+punto 1 semilla 7: 8.2s audio en 48s, 20.4 letras/s | Dios condujo a Su pueblo para conquistar la tierra de Canaán, establecerse en ella y servirle allí como sacerdotes, disfrutando de todo lo que las ofrendas representan.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+punto 1 semilla 21: 7.9s audio en 38s, 21.2 letras/s | Dios condujo a Su pueblo para conquistar la tierra de Canaán, establecerse en ella y servirle allí como sacerdotes, disfrutando de todo lo que las ofrendas representan.
+punto 1 semilla 42: 7.9s audio en 39s, 21.2 letras/s | Dios condujo a Su pueblo para conquistar la tierra de Canaán, establecerse en ella y servirle allí como sacerdotes, disfrutando de todo lo que las ofrendas representan.
+punto 1 semilla 7: 7.6s audio en 38s, 20.6 letras/s | Por un lado, como ejército, el pueblo tenía la misión de conquistar la tierra. Por otro lado, Dios deseaba habitar en medio de él, por medio del Tabernáculo.
+punto 1 semilla 21: 7.6s audio en 38s, 20.7 letras/s | Por un lado, como ejército, el pueblo tenía la misión de conquistar la tierra. Por otro lado, Dios deseaba habitar en medio de él, por medio del Tabernáculo.
+punto 1 semilla 42: 8.2s audio en 41s, 19.2 letras/s | Por un lado, como ejército, el pueblo tenía la misión de conquistar la tierra. Por otro lado, Dios deseaba habitar en medio de él, por medio del Tabernáculo.
+punto 1 semilla 7: 11.4s audio en 55s, 20.0 letras/s | Mientras el pueblo avanzaba en la conquista de la tierra y servía unido al Señor, Dios deseaba establecer Su habitación en medio de él. Eso es lo que el Señor está haciendo hoy con nosotros como iglesia. Éxodo veinticinco, ocho.
+punto 1 semilla 7: 2.3s audio en 16s, 20.9 letras/s | veintinueve, cuarenta y cinco al cuarenta y seis.
+punto 1 semilla 21: 2.5s audio en 16s, 19.9 letras/s | veintinueve, cuarenta y cinco al cuarenta y seis.
+punto 2 semilla 7: 7.8s audio en 38s, 22.2 letras/s | Hoy tenemos un ejército en cada iglesia. Nuestras tropas están formadas por los adolescentes que, con sencillez y amor por la Palabra, están llenos de la energía de la vida.
+punto 2 semilla 21: 8.3s audio en 42s, 20.9 letras/s | Hoy tenemos un ejército en cada iglesia. Nuestras tropas están formadas por los adolescentes que, con sencillez y amor por la Palabra, están llenos de la energía de la vida.
+punto 2 semilla 42: 7.9s audio en 40s, 21.8 letras/s | Hoy tenemos un ejército en cada iglesia. Nuestras tropas están formadas por los adolescentes que, con sencillez y amor por la Palabra, están llenos de la energía de la vida.
+punto 2 semilla 7: 10.3s audio en 51s, 21.0 letras/s | Así, el Señor logra actuar por medio de ellos sin encontrar dificultades. Dios también nos ha dado jóvenes como los capitanes y hermanos más maduros como intendentes, que hacen posibles las operaciones de Su ejército.
+punto 2 semilla 21: 10.6s audio en 51s, 20.4 letras/s | Así, el Señor logra actuar por medio de ellos sin encontrar dificultades. Dios también nos ha dado jóvenes como los capitanes y hermanos más maduros como intendentes, que hacen posibles las operaciones de Su ejército.
+punto 2 semilla 42: 10.9s audio en 53s, 19.9 letras/s | Así, el Señor logra actuar por medio de ellos sin encontrar dificultades. Dios también nos ha dado jóvenes como los capitanes y hermanos más maduros como intendentes, que hacen posibles las operaciones de Su ejército.
+punto 2 semilla 7: 9.6s audio en 47s, 20.0 letras/s | Por último, el Señor ha levantado a los valientes de Davíd —de treinta a cincuenta años— que ayudan a ejecutar la obra de Dios. Salmo ciento diez, tres. dos S veintitrés, catorce al dieciséis.
+punto 3 semilla 7: 12.1s audio en 59s, 18.3 letras/s | Al salir y servir juntos, estamos edificando el Tabernáculo, y el sacerdocio comienza a manifestarse entre nosotros. Por medio de la Palabra, el amor de Dios nos es suministrado, y somos edificados los unos con los otros.
+punto 3 semilla 7: 10.6s audio en 52s, 20.0 letras/s | Un tejido de amor se está produciendo entre nosotros. Sin embargo, todo esto solo sucederá si oímos diligentemente la Palabra. La Palabra de Dios es la razón y el origen de todo lo que hace posible esta realidad.
+punto 3 semilla 7: 2.0s audio en 15s, 16.3 letras/s | Éxodo diecinueve, cuatro al seis.
+punto 4 semilla 7: 9.8s audio en 48s, 21.9 letras/s | Para que oigamos el hablar del Señor, entra en escena la figura del enviado de Dios. El Señor sabe que a las personas les cuesta confiar en Su enviado y comprender que él transmite exactamente lo que Dios les habla.
+punto 4 semilla 21: 10.7s audio en 53s, 20.1 letras/s | Para que oigamos el hablar del Señor, entra en escena la figura del enviado de Dios. El Señor sabe que a las personas les cuesta confiar en Su enviado y comprender que él transmite exactamente lo que Dios les habla.
+punto 4 semilla 42: 10.9s audio en 53s, 19.8 letras/s | Para que oigamos el hablar del Señor, entra en escena la figura del enviado de Dios. El Señor sabe que a las personas les cuesta confiar en Su enviado y comprender que él transmite exactamente lo que Dios les habla.
+punto 4 semilla 7: 10.7s audio en 53s, 19.3 letras/s | Por eso, Dios venía en una nube espesa, para que el pueblo oyera cuando Él hablaba con Moisés y, así, creyera en él. Esto marca toda la diferencia entre tener éxito o no en la realización de la obra de Dios.
+punto 4 semilla 7: 5.3s audio en 28s, 17.2 letras/s | Éxodo veintitrés, veinte al veintidósa. diecinueve, ocho al nueve, dieciséis al diecinueve.
+TOTAL 118s de audio en 1010s (8.59x)
