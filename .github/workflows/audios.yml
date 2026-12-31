@@ -32,11 +32,11 @@ jobs:
         id: ver
         run: |
           node voz/lista.mjs inmersion-traducida.json "$LIMITE" > lista.json
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          PYTHONPATH=voz python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
-          want = {f"{d['id']}-{d['chars']}.m4a" for d in json.load(open('lista.json'))}
-          have = {r['file'] for r in json.load(open('audios/audios.json')).values()}
-          print('cambia=' + ('si' if want and want != have else 'no'))
+          from texto import missing
+          days, index = json.load(open('lista.json')), json.load(open('audios/audios.json'))
+          print('cambia=' + ('si' if days and (missing(days, index) or len(index) != len(days)) else 'no'))
           PY
       - uses: actions/setup-python@v5
         if: steps.ver.outputs.cambia == 'si'

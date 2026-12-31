@@ -6,7 +6,7 @@ Voz: Kokoro, Alex, de corrido y pausada, como la eligió Carlos. Necesita la car
 import json, os, re, shutil, subprocess, sys, tempfile, time
 import numpy as np, torch, soundfile as sf
 from kokoro import KModel, KPipeline
-from texto import pieces
+from texto import fingerprint, pieces
 
 SR, SPEED, STYLE, LIMIT, BETWEEN_POINTS = 24000, .88, 150, 480, .6
 lista, folder, *most = sys.argv[1:]
@@ -61,9 +61,10 @@ days = json.load(open(lista))
 if not days: sys.exit('La lista llegó vacía: no se toca nada.')
 kept, made, failed = {}, 0, []
 for day in days:
-    key, name = str(day['id']), f"{day['id']}-{day['chars']}.m4a"
+    key, said = str(day['id']), fingerprint(day['points'])
+    name = f"{key}-{day['chars']}-{said}.m4a"  # otro texto, otro nombre: el teléfono baja el corregido
     old = index.get(key)
-    if old and old['file'] == name and os.path.exists(f'{folder}/{name}'):
+    if old and old.get('said') == said and os.path.exists(f"{folder}/{old['file']}"):
         kept[key] = old
         continue
     if made >= most: continue
@@ -74,7 +75,7 @@ for day in days:
         failed.append(key); print(f"FALLÓ {day['date'][:10]} {key}: {e}", flush=True)
         continue
     made += 1
-    kept[key] = {'file': name, 'starts': starts, 'chars': day['chars']}
+    kept[key] = {'file': name, 'starts': starts, 'chars': day['chars'], 'said': said}
     json.dump({**index, **kept}, open(index_path, 'w'))  # si se corta, sigue desde aquí
     print(f"{day['date'][:10]} {key}: {seconds:.0f}s en {time.time() - t0:.0f}s", flush=True)
 

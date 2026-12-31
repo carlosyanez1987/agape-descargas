@@ -1,5 +1,5 @@
 """Prepara el texto de una lectura para la voz: números y citas en palabras, en trozos cortos."""
-import re
+import hashlib, re
 
 U = 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split()
 D = {3: 'treinta', 4: 'cuarenta', 5: 'cincuenta', 6: 'sesenta', 7: 'setenta', 8: 'ochenta', 9: 'noventa'}
@@ -17,6 +17,10 @@ BOOKS = {
 }
 NUMBERED = 'Juan|Pedro|Corintios|Timoteo|Tesalonicenses|Reyes|Samuel|Crónicas'
 CENTURIES = {'XII': 'doce', 'XVIII': 'dieciocho', 'XIX': 'diecinueve', 'XX': 'veinte', 'XXI': 'veintiuno'}
+
+
+# Palabra en mayúsculas que se puede leer: «YO SOY», «SEÑOR». La voz la deletrea si cree que es una sigla.
+READABLE = re.compile(r'\b(?![IVXLCDM]+\b)(?=\w\w)(?:(?:[BCDFGPT][RL]|CH|LL|RR|QU|[BCDFGHJKLMNÑPQRSTVWXYZ])?[AEIOUÁÉÍÓÚÜ]{1,3}[NSRLDZYMX]?)+\b')
 
 
 def words(n):
@@ -37,6 +41,7 @@ def spoken(text):
     t = re.sub(r'\b(Juan|Mateo|Tito|Pedro|Job|Salmo)\. (?=\d+:)', r'\1 ', t)
     t = re.sub(r'(?<![\d:,-])\b([123]) ?(?=(?:' + NUMBERED + r')\b)', lambda m: {'1': 'Primera', '2': 'Segunda', '3': 'Tercera'}[m[1]] + ' de ', t)
     t = re.sub(r'\b(' + '|'.join(CENTURIES) + r')\b', lambda m: CENTURIES[m[1]], t)
+    t = READABLE.sub(lambda m: m[0].lower(), t)
     t = re.sub(r'\b[Ss]em\.\s*(?=\d)', 'semana ', t)
     t = re.sub(r'\b[Vv]s?\.\s*(?=\d)', 'versículo ', t)
     t = re.sub(r'\b[Pp]ágs?\.?\s*(?=\d)', 'página ', t).replace('%', ' por ciento').replace('[…]', '').replace('[', '').replace(']', '')
@@ -63,3 +68,13 @@ def pieces(text, limit=240):
             if out and len(out[-1]) + len(x) < limit and len(parts) == 1: out[-1] += ' ' + x
             elif x: out.append(x)
     return out
+
+
+def fingerprint(points):
+    """Cambia si cambia lo que se le da a la voz: porque corrigieron la lectura o porque se corrigió este archivo."""
+    return hashlib.sha1('|'.join(map(spoken, points)).encode()).hexdigest()[:8]
+
+
+def missing(days, index):
+    """Las lecturas de la lista que no tienen audio o lo tienen con otro texto."""
+    return [d for d in days if index.get(str(d['id']), {}).get('said') != fingerprint(d['points'])]
