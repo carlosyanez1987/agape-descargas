@@ -1,0 +1,70 @@
+name: Audios de la Inmersión
+# Graba las lecturas nuevas y deja solo las últimas. Copia de scripts/audios-inmersion en el repositorio de la app.
+on:
+  push:
+    branches: [main]
+    paths: [inmersion-traducida.json, 'voz/**', .github/workflows/audios.yml]
+  schedule:
+    - cron: '20 8 * * *' # una vez al día, por si la web publicó una lectura oficial
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: audios
+env:
+  LIMITE: 100 # cuántas inmersiones tienen audio
+jobs:
+  audios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Sin los APK, que pesan más de 1 GB.
+          sparse-checkout: |
+            /inmersion-traducida.json
+            /voz/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/checkout@v4
+        with: { ref: audios, path: audios }
+      - name: Ver si falta algo
+        id: ver
+        run: |
+          node voz/lista.mjs inmersion-traducida.json "$LIMITE" > lista.json
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          want = {f"{d['id']}-{d['chars']}.m4a" for d in json.load(open('lista.json'))}
+          have = {r['file'] for r in json.load(open('audios/audios.json')).values()}
+          print('cambia=' + ('si' if want and want != have else 'no'))
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.ver.outputs.cambia == 'si'
+        with: { python-version: '3.11' }
+      - name: Programas y voz
+        if: steps.ver.outputs.cambia == 'si'
+        working-directory: voz
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q kokoro==0.9.4 misaki==0.9.4 soundfile
+          mkdir -p kokoro; H=https://huggingface.co/hexgrad/Kokoro-82M/resolve/main
+          curl -sfL --retry 3 -o kokoro/kokoro-v1_0.pth $H/kokoro-v1_0.pth
+          curl -sfL --retry 3 -o kokoro/config.json $H/config.json
+          curl -sfL --retry 3 -o kokoro/em_alex.pt $H/voices/em_alex.pt
+          sha256sum -c huellas.txt
+      - name: Grabar
+        if: steps.ver.outputs.cambia == 'si'
+        working-directory: voz
+        run: python actualizar.py ../lista.json ../audios
+      - name: Publicar
+        if: steps.ver.outputs.cambia == 'si'
+        working-directory: audios
+        run: |
+          # Un solo commit que se reemplaza: así los audios borrados no siguen ocupando lugar.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan nueva
+          git add -A
+          git commit -qm "Audios de las últimas inmersiones"
+          git push -q --force origin nueva:audios
